@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Quién puede pagar una casa?</title>
+  <meta name="description" content="Vivienda en España, 2015–2025: qué ha pasado con los precios, por qué y quién lo está pagando. Datos oficiales del INE, el Ministerio de Vivienda, Eurostat y la OCDE.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="saltar" href="#s1">Saltar a la primera pregunta</a>
+
+  <!-- cabecera -->
+  <header class="cabecera" aria-label="Progreso de la historia">
+    <a class="cab-titulo" href="#s0">¿Quién puede pagar una casa?</a>
+    <span class="cab-acto" id="cab-acto" aria-live="polite">Portada</span>
+    <nav class="cab-actos" aria-label="Actos">
+      <a href="#s1" data-acto="1"><span>1 · El precio</span><i></i></a>
+      <a href="#s3" data-acto="2"><span>2 · Las causas</span><i></i></a>
+      <a href="#s7" data-acto="3"><span>3 · Las consecuencias</span><i></i></a>
+    </nav>
+  </header>
+
+  <main id="historia">
+
+    <!-- portada -->
+    <section class="escena portada" id="s0" data-acto="0" data-nombre="Portada">
+      <div class="portada-texto">
+        <p class="categoria">Vivienda en España · 2015–2025</p>
+        <h1>¿Quién puede pagar una casa?</h1>
+        <p class="entradilla">Qué ha pasado con el precio de la vivienda, por qué ha pasado y quién lo está pagando, en diez preguntas respondidas con datos oficiales.</p>
+        <p class="firma">Alberto González Almuiña · M2.859 Visualización de datos · UOC · Noviembre de 2026</p>
+      </div>
+      <figure class="portada-cifra" aria-label="Una vivienda que en 2015 costaba 100.000 euros hoy cuesta 180.000; un sueldo de 100 se ha convertido en 125">
+        <p class="cifra-pre">Una casa que en 2015 costaba <b>100.000 €</b> hoy cuesta</p>
+        <p class="cifra-fin" id="cifra-portada">100.000 €</p>
+        <p class="cifra-pie">En el mismo tiempo, un sueldo de 100 € se ha convertido en <b id="cifra-sueldo">100 €</b></p>
+      </figure>
+      <nav class="ganchos" aria-label="Los tres actos">
+        <a class="gancho" href="#s1"><span class="gancho-acto">Acto 1 · El precio</span><span class="gancho-pregunta">¿Cuánto ha subido?</span></a>
+        <a class="gancho" href="#s3"><span class="gancho-acto">Acto 2 · Las causas</span><span class="gancho-pregunta">¿Por qué ha subido?</span></a>
+        <a class="gancho" href="#s7"><span class="gancho-acto">Acto 3 · Las consecuencias</span><span class="gancho-pregunta">¿Quién lo está pagando?</span></a>
+      </nav>
+    </section>
+
+    <!-- como esta hecha -->
+    <section class="escena como" id="s-como" data-acto="0" data-nombre="Antes de empezar">
+      <header class="enunciado">
+        <p class="categoria">Antes de empezar</p>
+        <h2>¿De dónde salen los datos y cómo se lee esta historia?</h2>
+      </header>
+      <ol class="conclusiones bloques-como">
+        <li><span class="acto-cierre">Los datos</span>Doce fuentes oficiales y abiertas: INE, Ministerio de Vivienda, Eurostat y OCDE. Un panel de <b>1.788 municipios</b> entre 2015 y 2024, donde vive el 86 % de la población, y la Encuesta de Condiciones de Vida de 2025.</li>
+        <li><span class="acto-cierre">Cómo está hecha</span>Primero, las preguntas. Después, los datos se descargan y preparan en <b>R</b>. Por último, cada gráfico se dibuja en el navegador con <b>D3</b>. El código es abierto, con licencia MIT.</li>
+        <li><span class="acto-cierre">Cómo se lee</span>Una pregunta por diapositiva, con su conclusión al final. <span class="c-viv">Rojo</span>, la vivienda; <span class="c-renta">azul</span>, los ingresos; <span class="c-gris">gris</span>, el contexto. Cada gráfico tiene sus datos en una tabla, y las flechas ↑ ↓ del teclado pasan de diapositiva.</li>
+      </ol>
+    </section>
+
+    <!-- acto 1 -->
+    <section class="escena" id="s1" data-acto="1" data-nombre="Acto 1 · El precio">
+      <header class="enunciado">
+        <p class="categoria">Precio</p>
+        <h2>¿Cuánto ha subido la vivienda frente a los sueldos?</h2>
+        <p class="que-miramos">Evolución desde 2015 del precio de <span class="c-viv">comprar</span> y de <span class="c-viv2">alquilar</span> una vivienda, del <span class="c-renta">sueldo por trabajador</span> y de la <span class="c-gris">inflación</span>. Todas las series parten de 100.</p>
+      </header>
+      <figure class="figura">
+        <div class="grafico" id="g-indices"></div>
+        <p class="conclusion"><b>Conclusión.</b> Comprar una vivienda cuesta un 80 % más que en 2015 y alquilarla, un 41 % más. El sueldo ha subido un 25 %, incluso menos que los precios en general.</p>
+        <figcaption>Medias anuales. Alquiler: mediana de los contratos de pisos declarados a Hacienda, último dato 2024. Sueldo: coste salarial total por trabajador. Fuentes: INE (Índice de Precios de Vivienda, Encuesta Trimestral de Coste Laboral, IPC) y Ministerio de Vivienda (SERPAVI). <span class="datos" id="t-indices"></span></figcaption>
+      </figure>
+    </section>
+
+    <section class="escena" id="s2" data-acto="1" data-nombre="Acto 1 · El precio">
+      <header class="enunciado">
+        <p class="categoria">Precio</p>
+        <h2>¿Ha subido el alquiler en todo el país?</h2>
+        <p class="que-miramos">Subida del alquiler mediano por metro cuadrado entre 2015 y 2024 en cada municipio, comparada con la inflación del periodo (+23,5 %).</p>
+      </header>
+      <figure class="figura figura-mapa">
+        <div class="mapa-lateral">
+          <label class="buscador" for="buscar-mapa">Busca tu municipio
+            <input id="buscar-mapa" list="lista-municipios" placeholder="Por ejemplo, Getafe" autocomplete="off">
+          </label>
+          <div class="ficha" id="ficha-mapa" aria-live="polite"></div>
+        </div>
+        <div class="grafico" id="g-mapa">
+          <div class="zoom-botones" role="group" aria-label="Zoom del mapa">
+            <button type="button" id="zoom-mas" aria-label="Acercar">+</button>
+            <button type="button" id="zoom-menos" aria-label="Alejar">−</button>
+            <button type="button" id="zoom-reset">España</button>
+          </div>
+        </div>
+        <p class="conclusion"><b>Conclusión.</b> En 9 de cada 10 municipios con datos el alquiler subió más que la inflación. Las mayores subidas están en el litoral mediterráneo, las islas y el entorno de Madrid, no solo en las grandes ciudades.</p>
+        <figcaption>1.788 municipios con al menos 20 viviendas alquiladas declaradas en 2015 y en 2024 (el 86 % de la población). País Vasco y Navarra no tienen datos anteriores a 2021. Fuentes: Ministerio de Vivienda (SERPAVI) e INE (IPC). <span class="datos" id="t-mapa"></span></figcaption>
+      </figure>
+    </section>
+
+    <!-- acto 2 -->
+    <section class="escena" id="s3" data-acto="2" data-nombre="Acto 2 · Las causas">
+      <header class="enunciado">
+        <p class="categoria">Demanda</p>
+        <h2>¿Dónde ha crecido la población?</h2>
+        <p class="que-miramos">Habitantes ganados entre 2015 y 2025 en las quince provincias que más crecen. España suma 2,5 millones de habitantes más en ese periodo.</p>
+      </header>
+      <figure class="figura">
+        <div class="grafico" id="g-poblacion"></div>
+        <p class="conclusion"><b>Conclusión.</b> Madrid y Barcelona se llevan el 47 % del crecimiento. Casi todo el aumento de población (el 98 % entre 2015 y 2024) es de nacionalidad extranjera, y llega directamente a buscar piso en alquiler.</p>
+        <figcaption>Población empadronada a 1 de enero. Fuente: INE, Padrón municipal y Atlas de Distribución de Renta de los Hogares. <span class="datos" id="t-poblacion"></span></figcaption>
+      </figure>
+    </section>
+
+    <section class="escena" id="s4" data-acto="2" data-nombre="Acto 2 · Las causas">
+      <header class="enunciado">
+        <p class="categoria">Demanda</p>
+        <h2>¿Sube más el alquiler donde llega más gente?</h2>
+        <p class="que-miramos">Los 1.785 municipios con datos, en cuatro grupos del mismo tamaño según cuánto ha crecido su población. Para cada grupo, cuántos puntos <span class="c-viv">subió el alquiler por encima</span> de la <span class="c-renta">inflación</span> entre 2015 y 2024: la línea azul marca lo que subieron todos los precios.</p>
+      </header>
+      <figure class="figura">
+        <div class="grafico" id="g-grupos"></div>
+        <p class="conclusion"><b>Conclusión.</b> Donde la población no crece, el alquiler sube casi lo mismo que el resto de precios: solo 8 puntos más que la inflación. Donde más crece, la supera en 25 puntos, tres veces más. Es una relación, no demuestra por sí sola que una cosa cause la otra.</p>
+        <figcaption>Subida típica: mediana de los municipios del grupo. Inflación: subida del IPC entre 2015 y 2024 (medias anuales). Fuentes: INE (Padrón, IPC) y Ministerio de Vivienda (SERPAVI). <span class="datos" id="t-grupos"></span></figcaption>
+      </figure>
+    </section>
+
+    <section class="escena" id="s4t" data-acto="2" data-nombre="Acto 2 · Las causas">
+      <header class="enunciado">
+        <p class="categoria">Demanda · Turismo</p>
+        <h2>¿Sube más el alquiler donde hay más pisos turísticos?</h2>
+        <p class="que-miramos">Los mismos municipios, ahora en cuatro grupos según el porcentaje de sus viviendas que se anuncian como pisos turísticos. Para cada grupo, cuántos puntos <span class="c-viv">subió el alquiler por encima</span> de la <span class="c-renta">inflación</span> entre 2015 y 2024.</p>
+      </header>
+      <figure class="figura">
+        <div class="grafico" id="g-turismo"></div>
+        <p class="conclusion"><b>Conclusión.</b> El efecto existe, pero solo en algunos lugares. Donde los pisos turísticos son menos del 2 % de las viviendas, donde vive la gran mayoría de la población, el alquiler supera a la inflación en 15 o 16 puntos. Donde pasan del 2 %, sobre todo en la costa y las islas, la supera en 21 o 22.</p>
+        <figcaption>Viviendas turísticas: estadística experimental del INE a partir de anuncios en plataformas (Airbnb, Booking…), 2024; la serie empieza en 2020, por lo que no permite medir su evolución desde 2015. Subida típica: mediana de los municipios del grupo. Fuentes: INE y Ministerio de Vivienda (SERPAVI). <span class="datos" id="t-turismo"></span></figcaption>
+      </figure>
+    </section>
+
+    <section class="escena" id="s5" data-acto="2" data-nombre="Acto 2 · Las causas">
+      <header class="enunciado">
+        <p class="categoria">Oferta</p>
+        <h2>¿Se construyen viviendas para los nuevos hogares?</h2>
+        <p class="que-miramos">Cada año, <span class="c-renta">hogares nuevos</span> que se forman en España frente a <span class="c-viv">viviendas que se terminan</span> (libres y protegidas), 2021–2025.</p>
+      </header>
+      <figure class="figura">
+        <div class="grafico" id="g-oferta"></div>
+        <p class="conclusion"><b>Conclusión.</b> Se forman 2,6 veces más hogares que viviendas nuevas. En cinco años, la diferencia suma más de 750.000 hogares que tienen que encontrar sitio en las casas que ya existen.</p>
+        <figcaption>Hogares nuevos: variación del número de hogares entre el 1 de enero de cada año y el siguiente. Fuentes: INE (Estadística Continua de Población) y Ministerio de Vivienda. <span class="datos" id="t-oferta"></span></figcaption>
+      </figure>
+    </section>
+
+    <section class="escena" id="s6" data-acto="2" data-nombre="Acto 2 · Las causas">
+      <header class="enunciado">
+        <p class="categoria">Oferta</p>
+        <h2>¿Hay vivienda social que haga de colchón?</h2>
+        <p class="que-miramos">Viviendas de alquiler social sobre el total de viviendas de cada país europeo, último año disponible.</p>
+      </header>
+      <figure class="figura">
+        <div class="grafico" id="g-social"></div>
+        <p class="conclusion"><b>Conclusión.</b> Apenas el 1,1 % de las viviendas de España son de alquiler social, frente al 8 % de media en la UE y una de cada tres en Países Bajos. Quien no puede pagar el mercado casi no tiene alternativa.</p>
+        <figcaption>Último año disponible en cada país (España, 2019; el Ministerio de Vivienda lo sitúa en el 1,3 % en 2024). Fuente: OCDE, Affordable Housing Database (PH4.2). <span class="datos" id="t-social"></span></figcaption>
+      </figure>
+    </section>
+
+    <!-- acto 3 -->
+    <section class="escena" id="s7" data-acto="3" data-nombre="Acto 3 · Las consecuencias">
+      <header class="enunciado">
+        <p class="categoria">Esfuerzo</p>
+        <h2>¿Cuánto de su renta dedican al alquiler los inquilinos?</h2>
+        <p class="que-miramos">Parte de la renta del hogar que se va en el alquiler, según el nivel de ingresos, en los hogares que alquilan a precio de mercado (2025). Se considera que más del 30 % es un esfuerzo excesivo.</p>
+      </header>
+      <figure class="figura">
+        <div class="grafico" id="g-esfuerzo"></div>
+        <p class="conclusion"><b>Conclusión.</b> El 20 % de los hogares que menos gana dedica el 46 % de su renta al alquiler, y 6 de cada 10 pasan del 40 %. El esfuerzo también es mayor cuando el hogar lo encabeza una mujer (27 %) o un menor de 35 años (28 %).</p>
+        <figcaption>Mediana ponderada; renta disponible del hogar en el año anterior. Fuente: INE, Encuesta de Condiciones de Vida 2025 (microdatos, 3.642 hogares inquilinos). Elaboración propia. <span class="datos" id="t-esfuerzo"></span></figcaption>
+      </figure>
+    </section>
+
+    <section class="escena" id="s8" data-acto="3" data-nombre="Acto 3 · Las consecuencias">
+      <header class="enunciado">
+        <p class="categoria">Emancipación</p>
+        <h2>¿Pueden irse de casa los jóvenes?</h2>
+        <p class="que-miramos" id="sub-padres"></p>
+        <div class="controles" id="c-padres"></div>
+      </header>
+      <figure class="figura">
+        <div class="grafico" id="g-padres"></div>
+        <p class="conclusion"><b>Conclusión.</b> Casi 7 de cada 10 jóvenes de 18 a 34 años viven con sus padres, 19 puntos más que la media europea. En 2010 eran el 52 %. Las mujeres se van antes que los hombres, pero en ambos casos la cifra sube.</p>
+        <figcaption>Cada línea gris es un país de la UE; pasa el cursor para ver cuál. Fuente: Eurostat, EU-SILC (ilc_lvps08). <span class="datos" id="t-padres"></span></figcaption>
+      </figure>
+    </section>
+
+    <section class="escena" id="s9" data-acto="3" data-nombre="Acto 3 · Las consecuencias">
+      <header class="enunciado">
+        <p class="categoria">Emancipación</p>
+        <h2>¿Por qué siguen en casa de sus padres?</h2>
+        <p class="que-miramos">Motivo principal declarado por las personas de 26 a 34 años que viven con sus padres. Cada cuadrado es una de cada cien. En <span class="c-viv">rojo</span>, los motivos en los que el precio lo impide; en <span class="c-renta">azul</span>, los que tienen que ver con el dinero pero no lo impiden; en <span class="c-gris">gris</span>, el resto.</p>
+      </header>
+      <figure class="figura">
+        <div class="grafico" id="g-motivos"></div>
+        <p class="conclusion"><b>Conclusión.</b> 47 de cada 100 no se van porque no pueden pagar un alquiler o una compra, y otros 13 están ahorrando para poder hacerlo. Solo 2 podrían pagarlo y prefieren quedarse.</p>
+        <figcaption>2025. «Otros motivos» es el resto hasta 100. Fuente: INE, Encuesta de Condiciones de Vida 2025, módulo sobre dificultades de acceso a la vivienda. <span class="datos" id="t-motivos"></span></figcaption>
+      </figure>
+    </section>
+
+    <!-- cierre -->
+    <section class="escena cierre" id="s10" data-acto="3" data-nombre="Cierre">
+      <header class="enunciado">
+        <p class="categoria">Respuesta</p>
+        <h2>¿Quién puede pagar una casa?</h2>
+      </header>
+      <ol class="conclusiones">
+        <li><span class="acto-cierre">El precio</span>Comprar cuesta un 80 % más que en 2015 y alquilar, un 41 % más, mientras los sueldos han subido un 25 %.</li>
+        <li><span class="acto-cierre">Las causas</span>Más población en pocos lugares, muchos más hogares que viviendas nuevas y casi nada de vivienda social.</li>
+        <li><span class="acto-cierre">Las consecuencias</span>Quien menos gana dedica casi la mitad de su renta al alquiler, y siete de cada diez jóvenes siguen en casa de sus padres.</li>
+      </ol>
+      <p class="tesis">Hoy puede pagar una casa quien ya la tenía o quien cuenta con ayuda. La de 100.000 € de 2015 cuesta <span id="cifra-cierre">180.000 €</span>, y el sueldo para pagarla solo ha subido un 25 %.</p>
+      <details class="metodo">
+        <summary>Datos, método y limitaciones</summary>
+        <ul>
+          <li>Todas las fuentes son oficiales y abiertas: INE, Ministerio de Vivienda, Eurostat y OCDE. El código en R que descarga y prepara los datos está en el repositorio del proyecto.</li>
+          <li>El alquiler municipal (SERPAVI) recoge los contratos declarados a Hacienda, nuevos y antiguos. Por eso sube menos que los precios de anuncio de los portales inmobiliarios, que miden solo los pisos que se ofrecen hoy.</li>
+          <li>El último año con alquiler y renta por municipio es 2024. Para 2025 se usan series nacionales y la Encuesta de Condiciones de Vida.</li>
+          <li>La renta media de los hogares ha crecido más que el sueldo por trabajador porque hoy trabajan más personas por hogar. Aquí se compara con el sueldo, que es lo que gana una persona que quiere independizarse.</li>
+          <li>Las relaciones entre municipios son descriptivas: no prueban que una variable cause la otra.</li>
+        </ul>
+      </details>
+      <p class="firma">Visualización: Alberto González Almuiña. Código bajo licencia MIT. <a href="#s0">↑ Volver al principio</a></p>
+    </section>
+  </main>
+
+  <datalist id="lista-municipios"></datalist>
+  <script src="js/vendor/d3.v7.min.js"></script>
+  <script src="js/vendor/d3-composite-projections.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

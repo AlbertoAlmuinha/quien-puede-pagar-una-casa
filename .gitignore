@@ -1,0 +1,7 @@
+data/raw/
+data/processed/
+figuras/
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/

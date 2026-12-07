@@ -1,0 +1,13 @@
+grupo,valor,hogares_muestra,esfuerzo_mediano,pct_mas_40,alquiler_mediano
+Total,Total,3642,24.95,22.8,594
+Edad,35 a 49,1559,23.9,21.57,600
+Edad,50 a 64,1084,23.87,20.37,590
+Edad,65 y más,488,26.62,27.63,550
+Edad,Menos de 35,511,28.26,26.39,589
+Sexo,Hombre,1997,24.05,19.83,576
+Sexo,Mujer,1645,26.93,26.93,600
+Quintil de renta,1,942,46.47,60.93,464
+Quintil de renta,2,916,29.61,20.89,550
+Quintil de renta,3,794,21.64,5.41,600
+Quintil de renta,4,600,17.79,0.81,656
+Quintil de renta,5,390,14.76,0.63,855
